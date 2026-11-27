@@ -1,14 +1,14 @@
 import React from 'react';
-import { Phone, FileCheck2 } from 'lucide-react';
+import { Phone, ArrowRight } from 'lucide-react';
 
 interface MobileStickyBarProps {
-  onRequestAudit: () => void;
+  onLaunchProject: () => void;
 }
 
-export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ onRequestAudit }) => {
+export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ onLaunchProject }) => {
   return (
     <div
-      className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#0B192C]/95 backdrop-blur-md border-t border-white/15 px-3 py-2"
+      className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#060913]/92 backdrop-blur-md border-t border-white/15 px-3 py-2"
       role="region"
       aria-label="Actions rapides"
     >
@@ -17,17 +17,17 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ onRequestAudit
           href="tel:+33189000000"
           className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/20 rounded-md min-h-[44px] whitespace-nowrap"
         >
-          <Phone className="w-4 h-4 text-[#B8975A] shrink-0" />
+          <Phone className="w-4 h-4 text-[#C8A86B] shrink-0" />
           <span>Appeler</span>
         </a>
 
         <button
           type="button"
-          onClick={onRequestAudit}
-          className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-sm font-semibold text-[#0B192C] bg-[#B8975A] hover:bg-[#C9A86A] rounded-md min-h-[44px] whitespace-nowrap"
+          onClick={onLaunchProject}
+          className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md min-h-[44px] whitespace-nowrap"
         >
-          <FileCheck2 className="w-4 h-4 shrink-0" />
-          <span>Audit / Devis Mairie</span>
+          <span>Lancer un projet</span>
+          <ArrowRight className="w-4 h-4 shrink-0" />
         </button>
       </div>
     </div>

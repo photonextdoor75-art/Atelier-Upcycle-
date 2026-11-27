@@ -1,11 +1,10 @@
 import React, { useState, useCallback } from 'react';
 import { GsiaHeader } from './GsiaHeader';
 import { GsiaHero } from './GsiaHero';
-import { GsiaWhySection } from './GsiaWhySection';
-import { GsiaPolesSection, NeedOption } from './GsiaPolesSection';
-import { GsiaUseCasesSection } from './GsiaUseCasesSection';
+import { GsiaModelAndPolesSection, NeedOption } from './GsiaModelAndPolesSection';
+import { GsiaSectorsSection, OrganizationType } from './GsiaSectorsSection';
 import { GsiaProcurementSection } from './GsiaProcurementSection';
-import { GsiaMethodAndFormSection, OrganizationType } from './GsiaMethodAndFormSection';
+import { GsiaMethodAndFormSection } from './GsiaMethodAndFormSection';
 import { GsiaFooter } from './GsiaFooter';
 import { MobileStickyBar } from './MobileStickyBar';
 
@@ -28,20 +27,27 @@ export const GsiaPublicPage: React.FC = () => {
     [scrollToSection]
   );
 
+  const handleSelectOrgAndScroll = useCallback(
+    (org: OrganizationType) => {
+      setPreselectedOrg(org);
+      scrollToSection('diagnostic');
+    },
+    [scrollToSection]
+  );
+
   const handlePrepareQuote = useCallback(() => {
-    setPreselectedOrg('Mairie / Collectivité territoriale');
-    setPreselectedNeed('IA Souveraine & Workflows Mairie');
+    setPreselectedOrg('Établissement public / OPCO / Santé / Éducation');
+    setPreselectedNeed('IA Souveraine & Workflows Métiers');
     scrollToSection('diagnostic');
   }, [scrollToSection]);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#F8F9FB] text-[#0B192C] font-sans">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#060913] text-[#060913] font-sans">
       <GsiaHeader onNavigateSection={scrollToSection} />
       <main>
         <GsiaHero onNavigateSection={scrollToSection} />
-        <GsiaWhySection />
-        <GsiaPolesSection onSelectNeedAndScroll={handleSelectNeedAndScroll} />
-        <GsiaUseCasesSection />
+        <GsiaModelAndPolesSection onSelectNeedAndScroll={handleSelectNeedAndScroll} />
+        <GsiaSectorsSection onSelectOrgAndScroll={handleSelectOrgAndScroll} />
         <GsiaProcurementSection onPrepareQuote={handlePrepareQuote} />
         <GsiaMethodAndFormSection
           preselectedOrg={preselectedOrg}
@@ -49,7 +55,7 @@ export const GsiaPublicPage: React.FC = () => {
         />
       </main>
       <GsiaFooter onNavigateSection={scrollToSection} />
-      <MobileStickyBar onRequestAudit={handlePrepareQuote} />
+      <MobileStickyBar onLaunchProject={() => scrollToSection('diagnostic')} />
     </div>
   );
 };

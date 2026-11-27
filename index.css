@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Merriweather", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-ivory: #F8F9FB;
-  --color-sovereign-navy: #0B192C;
+  --color-obsidian: #060913;
+  --color-pearl: #FAFBFC;
+  --color-cobalt: #2563EB;
+  --color-cobalt-bright: #3B82F6;
+  --color-champagne: #C8A86B;
   --color-republic-blue: #000091;
   --color-republic-red: #E1000F;
-  --color-matte-gold: #B8975A;
 }
 
 @layer base {
@@ -17,8 +19,8 @@
     scroll-behavior: smooth;
     overflow-x: hidden;
     font-family: var(--font-sans);
-    background-color: #F8F9FB;
-    color: #0B192C;
+    background-color: #060913;
+    color: #060913;
   }
 
   body {
@@ -26,28 +28,84 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
 }
 
-.reveal-section {
+.mask-reveal-box {
+  overflow: hidden;
+}
+
+.mask-reveal-inner {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(28px);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
 }
 
-.reveal-section.is-visible {
+.mask-reveal-inner.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.spotlight-card {
+  position: relative;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spotlight-card:hover {
+  transform: translateY(-2px);
+}
+
+.spotlight-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--spot-opacity);
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    rgba(37, 99, 235, 0.12),
+    rgba(200, 168, 107, 0.06) 40%,
+    transparent 70%
+  );
+}
+
+.spotlight-glow-dark {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--spot-opacity);
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    rgba(59, 130, 246, 0.22),
+    rgba(200, 168, 107, 0.12) 40%,
+    transparent 70%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal-section {
+  .mask-reveal-inner {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .spotlight-card:hover {
+    transform: none;
   }
 }
