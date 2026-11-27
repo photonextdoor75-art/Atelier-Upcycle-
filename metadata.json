@@ -1,7 +1,6 @@
 {
-  "name": "L'Évaluateur de Potentiel Upcycle",
-  "description": "L'outil qui chiffre la seconde vie de nos objets.",
-  "requestFramePermissions": [
-    "geolocation"
-  ]
+  "name": "GSIA Public — Gouvernance, Systèmes & IA Souveraine",
+  "description": "Ingénierie informatique, Cloud Microsoft 365, sauvegardes 3-2-1 et IA souveraine dédiée aux mairies, collectivités locales et organisations exigeantes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
 }
