@@ -1,6 +1,6 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { FrenchFlagSvg } from './GsiaBrandMarks';
 import { Sovereign3DHero } from './Sovereign3DHero';
 import { AnimatedCounter } from './MotionPrimitives';
 
@@ -8,100 +8,109 @@ interface GsiaHeroProps {
   onNavigateSection: (sectionId: string) => void;
 }
 
-const AUTHORITY_METRICS = [
-  { target: 18, suffix: '+', label: "ans d'expérience SI" },
-  { target: 60, suffix: ' k€', label: 'Seuil gré à gré HT' },
-  { target: 100, suffix: ' k€', label: 'Achats Innovants IA' },
-  { target: 100, suffix: ' %', label: 'Hébergement France / UE' },
+const HERO_METRICS = [
+  { target: 18, suffix: '+', label: "ans d'expérience" },
+  { target: 60, suffix: ' k€', label: 'HT Gré à gré' },
+  { target: 100, suffix: ' k€', label: 'HT Achats Innovants' },
+  { target: 100, suffix: ' %', label: 'Hébergé France/UE' },
 ];
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export const GsiaHero: React.FC<GsiaHeroProps> = ({ onNavigateSection }) => {
   return (
     <section
       id="top"
-      className="relative bg-[#060913] text-white overflow-hidden border-b border-white/10"
+      className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-between bg-[#06080F] text-[#F8FAFC] overflow-hidden border-b border-white/[0.08]"
     >
-      {/* Lueurs atmosphériques Cobalt & Or Champagne */}
+      {/* Scène 3D topographique en arrière-plan */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <Sovereign3DHero />
+      </div>
+
+      {/* Dégradé radial sombre de protection sous la zone de lecture */}
       <div
-        className="pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full opacity-25"
+        className="absolute inset-0 z-10 pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(37,99,235,0.45) 0%, rgba(6,9,19,0) 70%)',
+          background:
+            'radial-gradient(ellipse 75% 62% at 50% 42%, rgba(6,8,15,0.88) 0%, rgba(6,8,15,0.58) 56%, rgba(6,8,15,0.96) 100%)',
         }}
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute bottom-0 right-1/4 w-[420px] h-[420px] rounded-full opacity-15"
-        style={{
-          background: 'radial-gradient(circle, rgba(200,168,107,0.4) 0%, rgba(6,9,19,0) 70%)',
-        }}
-        aria-hidden="true"
-      />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-          {/* Colonne gauche : Proposition de valeur avec gradient radial de protection */}
-          <div className="lg:col-span-7 relative z-10">
-            <div
-              className="pointer-events-none absolute -inset-6 rounded-3xl"
-              style={{
-                background:
-                  'radial-gradient(ellipse at 35% 50%, rgba(6,9,13,0.92) 0%, rgba(6,9,13,0.6) 65%, rgba(6,9,13,0) 100%)',
-              }}
-              aria-hidden="true"
-            />
-            <div className="relative">
-              {/* Badge souverain avec petit drapeau français SVG */}
-              <div className="inline-flex items-center gap-2.5 px-3 py-1.5 bg-white/[0.04] border border-white/15 rounded-md mb-6">
-                <FrenchFlagSvg className="w-4 h-3 sm:w-5 sm:h-3.5" />
-                <span className="font-mono text-[11px] sm:text-xs font-medium tracking-[0.06em] text-slate-200">
-                  18 ANS D&apos;EXPÉRIENCE • COLLECTIF D&apos;EXPERTS • IA SOUVERAINE
-                </span>
-              </div>
+      {/* Contenu centré & respirant */}
+      <div className="relative z-20 flex-grow flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-16 sm:pb-12">
+        <div className="max-w-4xl mx-auto text-center">
+          {/* Pill discrète */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: EASE }}
+            className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#0C111D]/90 border border-white/[0.08] mb-7"
+          >
+            <span className="font-mono text-[11px] sm:text-xs font-medium tracking-[0.12em] text-[#C8A86B]">
+              GOUVERNANCE • INFRASTRUCTURE • IA SOUVERAINE
+            </span>
+          </motion.div>
 
-              <h1 className="font-display font-bold text-white text-[2.1rem] sm:text-[2.85rem] lg:text-[3.35rem] leading-[1.09] tracking-tight text-balance">
-                L&apos;Ingénierie Systèmes &amp; l&apos;IA Souveraine au Service de la{' '}
-                <span className="text-[#3B82F6]">Performance Publique</span>.
-              </h1>
-
-              <p className="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                Établissements publics, OPCO, collectivités, mairies et organisations privées : automatisez vos workflows métiers sans fuite de données, sur un socle Cloud Microsoft 365, Azure et Sauvegardes haute disponibilité.
-              </p>
-
-              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => onNavigateSection('diagnostic')}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md transition-colors min-h-[48px] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
-                >
-                  <span>Démarrer un diagnostic</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onNavigateSection('poles')}
-                  className="inline-flex items-center justify-center px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 hover:border-[#C8A86B]/60 rounded-md transition-colors min-h-[48px] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  Explorer nos 4 pôles
-                </button>
-              </div>
-            </div>
+          {/* Révélation cinématique par masque */}
+          <div className="overflow-hidden">
+            <motion.h1
+              initial={{ y: '100%', opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.72, delay: 0.08, ease: EASE }}
+              className="font-display font-bold text-[2.25rem] sm:text-[3.25rem] lg:text-[4rem] leading-[1.06] tracking-tight text-[#F8FAFC] text-balance"
+            >
+              L&apos;Ingénierie Publique, Augmentée par l&apos;IA Souveraine.
+            </motion.h1>
           </div>
 
-          {/* Colonne droite : Sculpture 3D Three.js isolée */}
-          <div className="lg:col-span-5 relative h-[280px] sm:h-[360px] lg:h-[440px] flex items-center justify-center">
-            <Sovereign3DHero />
+          <div className="overflow-hidden mt-6">
+            <motion.p
+              initial={{ y: '100%', opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.72, delay: 0.18, ease: EASE }}
+              className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl mx-auto"
+            >
+              Workflows métiers simplifiés, Cloud Microsoft 365 et sauvegardes critiques — pilotés par un expert senior (18 ans) et sa cellule dédiée.
+            </motion.p>
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.28, ease: EASE }}
+            className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5"
+          >
+            <button
+              type="button"
+              onClick={() => onNavigateSection('contact')}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors min-h-[48px] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+            >
+              <span>Demander un diagnostic</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigateSection('architecture')}
+              className="inline-flex items-center justify-center px-6 py-3.5 text-sm sm:text-base font-semibold text-[#F8FAFC] bg-[#0C111D]/90 hover:bg-[#131B2E] border border-white/[0.1] hover:border-[#C8A86B]/50 rounded-lg transition-colors min-h-[48px] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Explorer l&apos;architecture
+            </button>
+          </motion.div>
         </div>
+      </div>
 
-        {/* Barre d'autorité avec compteurs animés au scroll */}
-        <div className="mt-10 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 bg-white/[0.03] border border-white/10 rounded-lg divide-y lg:divide-y-0 divide-x divide-white/10">
-          {AUTHORITY_METRICS.map((metric) => (
-            <div key={metric.label} className="px-5 py-5 sm:px-6 flex flex-col justify-between">
-              <div className="font-mono text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+      {/* Barre unique de 4 métriques animées en bas du Hero */}
+      <div className="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 bg-[#0C111D]/85 border border-white/[0.08] rounded-xl divide-y lg:divide-y-0 divide-x divide-white/[0.08]">
+          {HERO_METRICS.map((metric) => (
+            <div key={metric.label} className="px-5 py-4 sm:px-6 sm:py-5">
+              <div className="font-mono text-xl sm:text-2xl font-semibold text-[#F8FAFC] tracking-tight">
                 <AnimatedCounter target={metric.target} suffix={metric.suffix} />
               </div>
-              <p className="mt-1.5 text-xs sm:text-sm font-medium text-slate-400">
+              <p className="mt-1 text-xs sm:text-sm text-[#94A3B8]">
                 {metric.label}
               </p>
             </div>

@@ -1,253 +1,176 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Building2, Landmark, Briefcase, ArrowRight, CheckCircle2, AlertTriangle } from 'lucide-react';
-import { MaskReveal, SpotlightCard } from './MotionPrimitives';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Building2, Landmark, Briefcase, CheckCircle2, ArrowRight } from 'lucide-react';
+import { SpotlightCard } from './MotionPrimitives';
 
-export type OrganizationType =
-  | 'Établissement public / OPCO / Santé / Éducation'
-  | 'Mairie / Collectivité territoriale / Syndicat'
-  | 'Entreprise / Cabinet / Acteur régulé'
-  | 'Partenaire (Demande GME)';
+export type SectorOption =
+  | 'Établissements Publics, OPCO & Santé'
+  | 'Mairies & Collectivités de Proximité'
+  | 'Entreprises & Cabinets Régulés'
+  | 'Partenaire / Demande GME';
 
-interface SectorTab {
+interface SectorItem {
   id: string;
-  shortLabel: string;
-  title: string;
-  badge: string;
+  label: SectorOption;
   summary: string;
+  points: string[];
   icon: React.FC<{ className?: string; strokeWidth?: number }>;
-  orgType: OrganizationType;
-  highlights: string[];
-  before: string;
-  after: string;
 }
 
-const SECTOR_TABS: SectorTab[] = [
+const SECTORS: SectorItem[] = [
   {
-    id: 'etablissements',
-    shortLabel: 'Établissements Publics & OPCO',
-    title: 'Établissements Publics, OPCO, Santé & Éducation',
-    badge: 'Administrations · EHPAD · Lycées · Opérateurs',
+    id: 'ep',
+    label: 'Établissements Publics, OPCO & Santé',
     summary:
-      "Infogérance SI, reprise de sauvegardes PRA, gouvernance Microsoft 365 / Entra ID, assistants IA souverains sur procédures internes et renfort N2/N3 d'équipes IT sollicitées.",
-    icon: Building2,
-    orgType: 'Établissement public / OPCO / Santé / Éducation',
-    highlights: [
-      'Renfort N2/N3 réactif pour DSI et techniciens internes surchargés',
-      'Assistants IA privés sur référentiels métiers, appels à projets et notes internes',
-      'Reprise et tests documentés des sauvegardes 3-2-1 & plans PRA',
+      'Infogérance SI, reprise de sauvegardes PRA, gouvernance Microsoft 365, assistants RAG souverains sur procédures internes et renfort N2/N3.',
+    points: [
+      'Renfort N2/N3 des équipes IT internes sollicitées',
+      'Assistants RAG privés sur procédures & marchés',
+      'Reprise PRA & durcissement Entra ID',
     ],
-    before:
-      'Équipe IT sous tension, droits SharePoint/Entra ID hétérogènes et recherches longues dans des procédures internes dispersées.',
-    after:
-      'Socle M365 durci, sauvegardes immuables vérifiées et assistant documentaire souverain opérationnel pour vos agents.',
+    icon: Building2,
   },
   {
     id: 'mairies',
-    shortLabel: 'Mairies & Intercommunalités',
-    title: 'Mairies, Syndicats & Intercommunalités',
-    badge: 'Communes · CCAS · EPCI · Syndicats',
+    label: 'Mairies & Collectivités de Proximité',
     summary:
-      "Apporter une vraie valeur à votre commune sans jargon technique : sortie des adresses @orange/@gmail vers la Suite territoriale ou Microsoft 365, assistant IA privé sur arrêtés municipaux et délibérations, résumés automatisés de conseils, et accompagnement de proximité sous 60 k€ HT sans appel d'offres lourd.",
-    icon: Landmark,
-    orgType: 'Mairie / Collectivité territoriale / Syndicat',
-    highlights: [
-      'Transition fluide depuis @orange.fr / @gmail.com vers La Suite territoriale ou M365',
-      'Recherche instantanée dans vos arrêtés municipaux, PLU et délibérations en 3 secondes',
-      'Synthèses de conseils municipaux et courriers citoyens prêts en 2 clics',
+      'Accompagnement rassurant et sans jargon : sortie des adresses @orange/@gmail, assistant privé sur arrêtés et conseils municipaux, proximité humaine.',
+    points: [
+      'Transition fluide vers M365 ou La Suite territoriale',
+      'Recherche instantanée dans vos arrêtés & délibérations',
+      'Synthèses de conseils municipaux en 2 clics',
     ],
-    before:
-      'Messageries historiques vulnérables, comptes rendus rédigés manuellement et archivage papier/PDF difficile à exploiter au quotidien.',
-    after:
-      'Messagerie souveraine sécurisée, secrétariat de mairie allégé sur les tâches répétitives et commande directe simplifiée (< 60 k€ HT).',
+    icon: Landmark,
   },
   {
     id: 'entreprises',
-    shortLabel: 'Entreprises & Cabinets',
-    title: 'Entreprises, Cabinets & Acteurs Régulés',
-    badge: 'PME · Cabinets juridiques & conseil · IDF',
+    label: 'Entreprises & Cabinets Régulés',
     summary:
-      'Cloisonnement Microsoft 365, suppression du Shadow AI, automatisation administrative, sauvegardes immuables et interventions terrain sous 24h en Île-de-France.',
-    icon: Briefcase,
-    orgType: 'Entreprise / Cabinet / Acteur régulé',
-    highlights: [
-      'Éradication du Shadow AI avec déploiement d’une IA privée sur dossiers clients',
-      'Cloisonnement strict des données sensibles sous Microsoft 365 & Azure',
-      'Intervention physique sur site sous 24h à Paris et en Île-de-France',
+      'Suppression du Shadow AI, cloisonnement Microsoft 365, automatisation administrative et interventions terrain sous 24h en Île-de-France.',
+    points: [
+      'IA confidentielle sur dossiers clients internes',
+      'Cloisonnement strict des droits Microsoft 365',
+      'Interventions sur site sous 24h en Île-de-France',
     ],
-    before:
-      'Collaborateurs exposant des documents sensibles sur des IA grand public et infrastructure réseau/Wi-Fi instable.',
-    after:
-      'Workflows documentaires confidentiels hébergés en UE, sauvegardes anti-ransomware et support réactif IDF.',
+    icon: Briefcase,
   },
 ];
 
 interface GsiaSectorsSectionProps {
-  onSelectOrgAndScroll: (org: OrganizationType) => void;
+  onSelectSectorForContact: (sector: SectorOption) => void;
 }
 
 export const GsiaSectorsSection: React.FC<GsiaSectorsSectionProps> = ({
-  onSelectOrgAndScroll,
+  onSelectSectorForContact,
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const [indicatorStyle, setIndicatorStyle] = useState<{ left: number; width: number }>({
-    left: 0,
-    width: 0,
-  });
-
-  useEffect(() => {
-    const updateIndicator = () => {
-      const btn = tabRefs.current[activeIndex];
-      if (btn) {
-        setIndicatorStyle({
-          left: btn.offsetLeft,
-          width: btn.offsetWidth,
-        });
-      }
-    };
-    updateIndicator();
-    window.addEventListener('resize', updateIndicator);
-    return () => window.removeEventListener('resize', updateIndicator);
-  }, [activeIndex]);
-
-  const activeTab = SECTOR_TABS[activeIndex];
-  const ActiveIcon = activeTab.icon;
+  const activeSector = SECTORS[activeIndex];
+  const ActiveIcon = activeSector.icon;
 
   return (
-    <section id="accompagnement" className="py-16 sm:py-24 bg-[#FAFBFC] text-[#060913] border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <MaskReveal>
-            <p className="font-mono text-xs font-semibold tracking-[0.12em] uppercase text-[#2563EB]">
-              Secteurs &amp; Cas d&apos;Usage
-            </p>
-          </MaskReveal>
-          <MaskReveal delayMs={60}>
-            <h2 className="mt-3 font-display font-bold text-2xl sm:text-3xl lg:text-[2.35rem] text-[#060913] leading-[1.15] tracking-tight text-balance">
-              Qui Accompagnons-Nous ?
-            </h2>
-          </MaskReveal>
-          <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            Sélectionnez votre environnement pour découvrir les cas d&apos;usage déployés et les gains opérationnels concrets.
+    <section id="secteurs" className="py-20 sm:py-24 bg-[#06080F] border-b border-white/[0.08]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-10">
+          <p className="font-mono text-xs font-medium tracking-[0.12em] uppercase text-[#C8A86B]">
+            Secteurs &amp; Commande Publique
           </p>
+          <h2 className="mt-2 font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#F8FAFC] tracking-tight">
+            Un Cadre Adapté à Votre Organisation.
+          </h2>
         </div>
 
-        {/* Sélecteur à 3 onglets avec indicateur glissant animé */}
-        <div className="mt-8">
-          <div
-            className="relative flex flex-col sm:inline-flex sm:flex-row p-1.5 bg-slate-200/70 border border-slate-200 rounded-lg gap-1 w-full sm:w-auto"
-            role="tablist"
-            aria-label="Univers d'accompagnement"
-          >
-            {/* Indicateur glissant desktop */}
-            <div
-              className="hidden sm:block absolute top-1.5 bottom-1.5 bg-[#060913] rounded-md transition-all duration-300"
-              style={{
-                left: `${indicatorStyle.left}px`,
-                width: `${indicatorStyle.width}px`,
-                transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-              }}
-              aria-hidden="true"
-            />
-
-            {SECTOR_TABS.map((tab, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={tab.id}
-                  ref={(el) => {
-                    tabRefs.current[idx] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`relative z-10 px-4 py-2.5 text-sm font-semibold rounded-md transition-colors min-h-[44px] whitespace-nowrap text-left sm:text-center ${
-                    isActive
-                      ? 'bg-[#060913] sm:bg-transparent text-white'
-                      : 'text-slate-700 hover:text-[#060913]'
-                  }`}
-                >
-                  {tab.shortLabel}
-                </button>
-              );
-            })}
-          </div>
+        {/* Sélecteur coulissant fluide à 3 onglets */}
+        <div
+          className="flex flex-col sm:inline-flex sm:flex-row p-1 bg-[#0C111D] border border-white/[0.08] rounded-xl gap-1 w-full sm:w-auto"
+          role="tablist"
+          aria-label="Secteurs d'intervention"
+        >
+          {SECTORS.map((sector, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={sector.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveIndex(idx)}
+                className={`relative px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors min-h-[42px] whitespace-nowrap text-left sm:text-center ${
+                  isActive ? 'text-white' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="sectorActivePill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    className="absolute inset-0 rounded-lg bg-[#3B82F6]"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{sector.label}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Panneau détaillé de l'onglet actif */}
-        <div className="mt-6" role="tabpanel">
-          <SpotlightCard
-            key={activeTab.id}
-            variant="light"
-            className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 lg:p-10"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Gauche : Présentation et points clés */}
-              <div className="lg:col-span-7">
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-lg bg-[#060913] text-white flex items-center justify-center shrink-0">
-                    <ActiveIcon className="w-5 h-5" strokeWidth={1.6} />
-                  </div>
-                  <div>
-                    <p className="font-mono text-xs font-medium text-[#2563EB]">
-                      {activeTab.badge}
-                    </p>
-                    <h3 className="font-display font-bold text-xl sm:text-2xl text-[#060913] mt-0.5">
-                      {activeTab.title}
+        {/* Panneau actif + ruban Commande Publique 2026 */}
+        <div className="mt-6 space-y-4">
+          <SpotlightCard className="p-6 sm:p-8">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSector.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              >
+                <div className="lg:col-span-7">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-lg bg-[#06080F] border border-white/[0.1] flex items-center justify-center text-[#C8A86B] shrink-0">
+                      <ActiveIcon className="w-5 h-5" strokeWidth={1.6} />
+                    </div>
+                    <h3 className="font-display font-bold text-xl sm:text-2xl text-[#F8FAFC]">
+                      {activeSector.label}
                     </h3>
                   </div>
+
+                  <p className="mt-4 text-base text-[#94A3B8] leading-relaxed">
+                    {activeSector.summary}
+                  </p>
+
+                  <div className="mt-6">
+                    <button
+                      type="button"
+                      onClick={() => onSelectSectorForContact(activeSector.label)}
+                      className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors min-h-[44px]"
+                    >
+                      <span>Cadrer un projet</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </button>
+                  </div>
                 </div>
 
-                <p className="mt-5 text-base text-slate-600 leading-relaxed">
-                  {activeTab.summary}
-                </p>
-
-                <ul className="mt-6 space-y-3 border-t border-slate-100 pt-5">
-                  {activeTab.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm sm:text-[15px] text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-[#2563EB] mt-0.5 shrink-0" />
-                      <span>{item}</span>
-                    </li>
+                <div className="lg:col-span-5 space-y-3 border-t lg:border-t-0 lg:border-l border-white/[0.08] pt-5 lg:pt-0 lg:pl-7">
+                  {activeSector.points.map((pt) => (
+                    <div key={pt} className="flex items-start gap-2.5 text-sm text-[#F8FAFC]">
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] mt-0.5 shrink-0" />
+                      <span>{pt}</span>
+                    </div>
                   ))}
-                </ul>
-
-                <div className="mt-7">
-                  <button
-                    type="button"
-                    onClick={() => onSelectOrgAndScroll(activeTab.orgType)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#060913] hover:bg-[#162038] rounded-md transition-colors min-h-[48px] whitespace-nowrap"
-                  >
-                    <span>Cadrer un projet pour ce profil</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
-                  </button>
                 </div>
-              </div>
-
-              {/* Droite : Avant -> Après */}
-              <div className="lg:col-span-5 space-y-4">
-                <div className="p-5 bg-[#FAFBFC] border border-slate-200 rounded-lg">
-                  <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    <AlertTriangle className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                    <span>Situation Avant</span>
-                  </div>
-                  <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-                    {activeTab.before}
-                  </p>
-                </div>
-
-                <div className="p-5 bg-[#060913] text-white border border-[#2563EB]/40 rounded-lg">
-                  <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wide text-[#C8A86B]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#3B82F6] shrink-0" />
-                    <span>Transformation Après</span>
-                  </div>
-                  <p className="mt-2.5 text-sm text-slate-200 leading-relaxed">
-                    {activeTab.after}
-                  </p>
-                </div>
-              </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </SpotlightCard>
+
+          {/* Ruban sobre Cadre Commande Publique 2026 */}
+          <div className="px-5 py-4 bg-[#0C111D]/80 border border-white/[0.08] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#C8A86B]">
+              Cadre Commande Publique 2026
+            </span>
+            <p className="text-xs sm:text-sm text-[#94A3B8]">
+              Facturation Chorus Pro <span className="text-[#C8A86B] mx-1.5" aria-hidden="true">•</span> Co-traitance GME (DC1/DC2) <span className="text-[#C8A86B] mx-1.5" aria-hidden="true">•</span> France entière à distance &amp; IDF sur site
+            </p>
+          </div>
         </div>
       </div>
     </section>

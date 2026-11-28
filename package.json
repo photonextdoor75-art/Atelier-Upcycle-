@@ -12,6 +12,7 @@
     "@google/genai": "^1.28.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/three": "^0.187.0",
+    "framer-motion": "^14.14.0",
     "html-to-image": "^1.11.13",
     "lucide-react": "^1.82.0",
     "react": "^19.2.0",

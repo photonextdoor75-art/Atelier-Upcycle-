@@ -1,56 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 
-interface MaskRevealProps {
-  children: React.ReactNode;
-  className?: string;
-  delayMs?: number;
-}
-
-export const MaskReveal: React.FC<MaskRevealProps> = ({
-  children,
-  className = '',
-  delayMs = 0,
-}) => {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      setVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+export const ScrollProgressBar: React.FC = () => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   return (
-    <div ref={ref} className={`mask-reveal-box ${className}`}>
-      <div
-        className={`mask-reveal-inner ${visible ? 'is-visible' : ''}`}
-        style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
-      >
-        {children}
-      </div>
-    </div>
+    <motion.div
+      className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-left pointer-events-none"
+      style={{
+        scaleX,
+        background: 'linear-gradient(90deg, #3B82F6 0%, #C8A86B 100%)',
+      }}
+      aria-hidden="true"
+    />
   );
 };
 
@@ -63,7 +30,7 @@ interface AnimatedCounterProps {
 export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   target,
   suffix = '',
-  durationMs = 1100,
+  durationMs = 1000,
 }) => {
   const ref = useRef<HTMLSpanElement | null>(null);
   const [value, setValue] = useState<number>(target);
@@ -134,13 +101,11 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
 interface SpotlightCardProps {
   children: React.ReactNode;
   className?: string;
-  variant?: 'light' | 'dark';
 }
 
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = '',
-  variant = 'light',
 }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
 
@@ -168,12 +133,9 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
         const card = cardRef.current;
         if (card) card.style.setProperty('--spot-opacity', '0');
       }}
-      className={`spotlight-card ${className}`}
+      className={`spotlight-card bg-[#0C111D]/90 backdrop-blur-md border border-white/[0.08] hover:border-[#3B82F6]/35 rounded-xl ${className}`}
     >
-      <div
-        className={variant === 'dark' ? 'spotlight-glow-dark' : 'spotlight-glow'}
-        aria-hidden="true"
-      />
+      <div className="spotlight-glow-dark" aria-hidden="true" />
       <div className="relative z-10 h-full">{children}</div>
     </div>
   );

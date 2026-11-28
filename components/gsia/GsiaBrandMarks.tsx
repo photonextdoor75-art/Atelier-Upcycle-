@@ -1,37 +1,32 @@
 import React from 'react';
 
-export const FrenchFlagSvg: React.FC<{ className?: string }> = ({ className = 'w-5 h-3.5' }) => (
+export const FrenchFlagMicroBadge: React.FC<{ className?: string }> = ({ className = '' }) => (
   <svg
-    viewBox="0 0 24 16"
+    width="18"
+    height="12"
+    viewBox="0 0 18 12"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={`shrink-0 ${className}`}
     role="img"
-    aria-label="Drapeau français"
+    aria-label="France"
   >
-    <rect x="0.5" y="0.5" width="23" height="15" rx="2.5" fill="#FFFFFF" stroke="#94A3B8" strokeOpacity="0.4" strokeWidth="0.75" />
-    <path d="M3 0.5H8V15.5H3C1.61929 15.5 0.5 14.3807 0.5 13V3C0.5 1.61929 1.61929 0.5 3 0.5Z" fill="#000091" />
-    <path d="M16 0.5H21C22.3807 0.5 23.5 1.61929 23.5 3V13C23.5 14.3807 22.3807 15.5 21 15.5H16V0.5Z" fill="#E1000F" />
+    <rect x="0.25" y="0.25" width="17.5" height="11.5" rx="2" fill="#FFFFFF" stroke="#94A3B8" strokeOpacity="0.35" strokeWidth="0.5" />
+    <path d="M2 0.25H6V11.75H2C1.0335 11.75 0.25 10.9665 0.25 10V2C0.25 1.0335 1.0335 0.25 2 0.25Z" fill="#000091" />
+    <path d="M12 0.25H16C16.9665 0.25 17.75 1.0335 17.75 2V10C17.75 10.9665 16.9665 11.75 16 11.75H12V0.25Z" fill="#E1000F" />
   </svg>
 );
 
-export const GsiaMonogram: React.FC<{ variant?: 'light' | 'dark' }> = ({ variant = 'dark' }) => {
-  const outerStroke = variant === 'dark' ? '#FFFFFF' : '#060913';
-  const cobalt = '#3B82F6';
-  const champagne = '#C8A86B';
-
-  return (
-    <svg
-      viewBox="0 0 36 36"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-8 h-8 shrink-0"
-      aria-hidden="true"
-    >
-      <rect x="1.5" y="1.5" width="33" height="33" rx="6" stroke={outerStroke} strokeOpacity="0.22" strokeWidth="1.25" />
-      <path d="M18 6.5L27.5 12V24L18 29.5L8.5 24V12L18 6.5Z" stroke={cobalt} strokeWidth="1.5" />
-      <path d="M18 11.5L23.5 14.7V21.3L18 24.5L12.5 21.3V14.7L18 11.5Z" stroke={champagne} strokeWidth="1.25" />
-      <circle cx="18" cy="18" r="2" fill={outerStroke} />
-    </svg>
-  );
-};
+export const GsiaMonogram: React.FC = () => (
+  <svg
+    viewBox="0 0 32 32"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="w-7 h-7 shrink-0"
+    aria-hidden="true"
+  >
+    <rect x="1" y="1" width="30" height="30" rx="6" fill="#0C111D" stroke="#FFFFFF" strokeOpacity="0.14" strokeWidth="1" />
+    <path d="M16 7L24 11.5V20.5L16 25L8 20.5V11.5L16 7Z" stroke="#3B82F6" strokeWidth="1.4" />
+    <circle cx="16" cy="16" r="2.25" fill="#C8A86B" />
+  </svg>
+);

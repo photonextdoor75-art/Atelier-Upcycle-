@@ -1,19 +1,23 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { FrenchFlagSvg, GsiaMonogram } from './GsiaBrandMarks';
+import { FrenchFlagMicroBadge, GsiaMonogram } from './GsiaBrandMarks';
 
 interface GsiaHeaderProps {
   onNavigateSection: (sectionId: string) => void;
+  onOpenTestPage?: () => void;
 }
 
 const NAV_ITEMS = [
-  { id: 'approche', label: 'Approche' },
-  { id: 'poles', label: '4 Pôles' },
-  { id: 'accompagnement', label: 'Accompagnement' },
-  { id: 'commande-publique', label: 'Commande publique' },
+  { id: 'modele', label: 'Modèle' },
+  { id: 'architecture', label: 'Architecture' },
+  { id: 'secteurs', label: 'Secteurs' },
+  { id: 'contact', label: 'Contact' },
 ];
 
-export const GsiaHeader: React.FC<GsiaHeaderProps> = ({ onNavigateSection }) => {
+export const GsiaHeader: React.FC<GsiaHeaderProps> = ({
+  onNavigateSection,
+  onOpenTestPage,
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLinkClick = (id: string) => {
@@ -22,16 +26,9 @@ export const GsiaHeader: React.FC<GsiaHeaderProps> = ({ onNavigateSection }) => 
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#060913]/90 backdrop-blur-md border-b border-white/10">
-      {/* Micro-filet tricolore souverain 2px */}
-      <div className="grid grid-cols-3 h-[2px] w-full" aria-hidden="true">
-        <div className="bg-[#000091]" />
-        <div className="bg-white" />
-        <div className="bg-[#E1000F]" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4 lg:gap-8">
-        {/* Zone 1 : Marque + petit drapeau français discret */}
+    <header className="sticky top-0 z-40 bg-[#06080F]/85 backdrop-blur-md border-b border-white/[0.08]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-6">
+        {/* Zone 1 : Logo sobre GSIA PUBLIC + micro-badge tricolore 18x12px + France */}
         <a
           href="#top"
           onClick={(e) => {
@@ -40,46 +37,56 @@ export const GsiaHeader: React.FC<GsiaHeaderProps> = ({ onNavigateSection }) => 
           }}
           className="flex items-center gap-2.5 min-w-0 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6] rounded"
         >
-          <GsiaMonogram variant="dark" />
+          <GsiaMonogram />
           <div className="flex items-center gap-2 whitespace-nowrap shrink-0">
-            <span className="font-display font-bold text-base sm:text-lg tracking-tight text-white">
-              GSIA Public
+            <span className="font-display font-bold text-sm sm:text-base tracking-[0.04em] text-[#F8FAFC]">
+              GSIA PUBLIC
             </span>
-            <FrenchFlagSvg className="w-4 h-3 sm:w-5 sm:h-3.5" />
-            <span className="hidden xl:inline-block text-xs font-medium text-slate-400">
-              Ingénierie &amp; IA Souveraine • France • 18 ans d&apos;expérience
+            <span className="inline-flex items-center gap-1.5 pl-2 border-l border-white/10">
+              <FrenchFlagMicroBadge />
+              <span className="text-xs font-medium text-[#94A3B8]">France</span>
             </span>
           </div>
         </a>
 
         {/* Zone 2 : Navigation desktop */}
-        <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-slate-300" aria-label="Navigation principale">
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#94A3B8]" aria-label="Navigation principale">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => handleLinkClick(item.id)}
-              className="whitespace-nowrap shrink-0 py-1 hover:text-white transition-colors border-b border-transparent hover:border-[#3B82F6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6]"
+              className="whitespace-nowrap shrink-0 py-1 hover:text-[#F8FAFC] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6]"
             >
               {item.label}
             </button>
           ))}
         </nav>
 
-        {/* Zone 3 : Action principale + menu mobile */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Zone 3 : Bouton Test + Action principale + menu mobile */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          {onOpenTestPage && (
+            <button
+              type="button"
+              onClick={onOpenTestPage}
+              className="inline-flex items-center justify-center px-3 py-1.5 text-xs font-semibold text-[#C8A86B] bg-[#0C111D] hover:bg-[#151D30] border border-[#C8A86B]/40 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[38px]"
+            >
+              Test
+            </button>
+          )}
+
           <button
             type="button"
-            onClick={() => handleLinkClick('diagnostic')}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs lg:text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+            onClick={() => handleLinkClick('contact')}
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[38px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
           >
-            Démarrer un diagnostic
+            Demander un diagnostic
           </button>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-white/15 text-white hover:bg-white/10 transition-colors"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/[0.08] text-[#F8FAFC] hover:bg-white/[0.05] transition-colors"
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           >
@@ -88,19 +95,14 @@ export const GsiaHeader: React.FC<GsiaHeaderProps> = ({ onNavigateSection }) => 
         </div>
       </div>
 
-      {/* Menu mobile sombre */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#060913] border-t border-white/10 px-4 py-4 space-y-1">
-          <div className="flex items-center gap-2 pb-3 mb-2 border-b border-white/10 text-xs font-medium text-slate-400">
-            <FrenchFlagSvg className="w-4 h-3" />
-            <span>Ingénierie &amp; IA Souveraine • France • 18 ans d&apos;expérience</span>
-          </div>
+        <div className="md:hidden bg-[#06080F] border-t border-white/[0.08] px-4 py-4 space-y-1">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => handleLinkClick(item.id)}
-              className="w-full text-left px-3 py-3 text-base font-medium text-slate-200 hover:text-white hover:bg-white/5 rounded-md transition-colors min-h-[44px]"
+              className="w-full text-left px-3 py-3 text-base font-medium text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.04] rounded-lg transition-colors min-h-[44px]"
             >
               {item.label}
             </button>
@@ -108,10 +110,10 @@ export const GsiaHeader: React.FC<GsiaHeaderProps> = ({ onNavigateSection }) => 
           <div className="pt-2">
             <button
               type="button"
-              onClick={() => handleLinkClick('diagnostic')}
-              className="w-full px-4 py-3 text-base font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md transition-colors min-h-[48px]"
+              onClick={() => handleLinkClick('contact')}
+              className="w-full px-4 py-3 text-base font-semibold text-white bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors min-h-[48px]"
             >
-              Démarrer un diagnostic
+              Demander un diagnostic
             </button>
           </div>
         </div>

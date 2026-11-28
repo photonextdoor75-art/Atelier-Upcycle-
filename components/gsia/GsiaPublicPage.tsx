@@ -1,16 +1,21 @@
 import React, { useState, useCallback } from 'react';
 import { GsiaHeader } from './GsiaHeader';
 import { GsiaHero } from './GsiaHero';
-import { GsiaModelAndPolesSection, NeedOption } from './GsiaModelAndPolesSection';
-import { GsiaSectorsSection, OrganizationType } from './GsiaSectorsSection';
-import { GsiaProcurementSection } from './GsiaProcurementSection';
-import { GsiaMethodAndFormSection } from './GsiaMethodAndFormSection';
+import { GsiaModelSection } from './GsiaModelSection';
+import { GsiaArchitectureSection } from './GsiaArchitectureSection';
+import { GsiaSectorsSection, SectorOption } from './GsiaSectorsSection';
+import { GsiaContactSection } from './GsiaContactSection';
 import { GsiaFooter } from './GsiaFooter';
 import { MobileStickyBar } from './MobileStickyBar';
+import { ScrollProgressBar } from './MotionPrimitives';
 
-export const GsiaPublicPage: React.FC = () => {
-  const [preselectedOrg, setPreselectedOrg] = useState<OrganizationType | undefined>(undefined);
-  const [preselectedNeed, setPreselectedNeed] = useState<NeedOption | undefined>(undefined);
+interface GsiaPublicPageProps {
+  onOpenTestPage: () => void;
+}
+
+export const GsiaPublicPage: React.FC<GsiaPublicPageProps> = ({ onOpenTestPage }) => {
+  const [selectedSector, setSelectedSector] = useState<SectorOption | undefined>(undefined);
+  const [selectedContext, setSelectedContext] = useState<string | undefined>(undefined);
 
   const scrollToSection = useCallback((sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -19,43 +24,38 @@ export const GsiaPublicPage: React.FC = () => {
     }
   }, []);
 
-  const handleSelectNeedAndScroll = useCallback(
-    (need: NeedOption) => {
-      setPreselectedNeed(need);
-      scrollToSection('diagnostic');
+  const handleSelectPoleForContact = useCallback(
+    (poleTitle: string) => {
+      setSelectedContext(poleTitle);
+      scrollToSection('contact');
     },
     [scrollToSection]
   );
 
-  const handleSelectOrgAndScroll = useCallback(
-    (org: OrganizationType) => {
-      setPreselectedOrg(org);
-      scrollToSection('diagnostic');
+  const handleSelectSectorForContact = useCallback(
+    (sector: SectorOption) => {
+      setSelectedSector(sector);
+      scrollToSection('contact');
     },
     [scrollToSection]
   );
-
-  const handlePrepareQuote = useCallback(() => {
-    setPreselectedOrg('Établissement public / OPCO / Santé / Éducation');
-    setPreselectedNeed('IA Souveraine & Workflows Métiers');
-    scrollToSection('diagnostic');
-  }, [scrollToSection]);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#060913] text-[#060913] font-sans">
-      <GsiaHeader onNavigateSection={scrollToSection} />
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#06080F] text-[#F8FAFC] font-sans">
+      <ScrollProgressBar />
+      <GsiaHeader onNavigateSection={scrollToSection} onOpenTestPage={onOpenTestPage} />
       <main>
         <GsiaHero onNavigateSection={scrollToSection} />
-        <GsiaModelAndPolesSection onSelectNeedAndScroll={handleSelectNeedAndScroll} />
-        <GsiaSectorsSection onSelectOrgAndScroll={handleSelectOrgAndScroll} />
-        <GsiaProcurementSection onPrepareQuote={handlePrepareQuote} />
-        <GsiaMethodAndFormSection
-          preselectedOrg={preselectedOrg}
-          preselectedNeed={preselectedNeed}
+        <GsiaModelSection />
+        <GsiaArchitectureSection onSelectPoleForContact={handleSelectPoleForContact} />
+        <GsiaSectorsSection onSelectSectorForContact={handleSelectSectorForContact} />
+        <GsiaContactSection
+          preselectedSector={selectedSector}
+          preselectedContext={selectedContext}
         />
       </main>
-      <GsiaFooter onNavigateSection={scrollToSection} />
-      <MobileStickyBar onLaunchProject={() => scrollToSection('diagnostic')} />
+      <GsiaFooter />
+      <MobileStickyBar onDiagnostic={() => scrollToSection('contact')} />
     </div>
   );
 };
